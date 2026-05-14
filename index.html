@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>新約各卷書 · 恢復本綱目題庫</title>
+    <meta
+      name="description"
+      content="依據《聖經恢復本》官方綱目自動生成的新約 27 卷答題網站，每卷 50 題。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./data/nt-data.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="background-orb background-orb-a"></div>
+    <div class="background-orb background-orb-b"></div>
+
+    <main class="shell">
+      <header class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Recovery Version · New Testament</p>
+          <h1>新約各卷書 · 恢復本綱目題庫</h1>
+          <p class="hero-lead">
+            27 卷、每卷 50 題。題目全部依據《聖經恢復本》官方綱目資料自動生成，
+            方便逐卷複習與公開分享。
+          </p>
+
+          <div class="hero-chips" aria-label="題庫特色">
+            <span>官方綱目</span>
+            <span>每卷 50 題</span>
+            <span>逐卷選擇</span>
+            <span>GitHub Pages 可部署</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card__label">題庫規模</div>
+          <div class="hero-card__value">27 卷 × 50 題</div>
+          <div class="hero-card__sub">
+            每一題都綁定官方綱目中的標題、範圍、層級與順序，適合查核與查經。
+          </div>
+          <div class="hero-card__stats">
+            <div>
+              <strong id="bookCount">27</strong>
+              <span>書卷</span>
+            </div>
+            <div>
+              <strong id="questionPerBook">50</strong>
+              <span>每卷題數</span>
+            </div>
+            <div>
+              <strong id="completedBooks">0</strong>
+              <span>已挑戰書卷</span>
+            </div>
+            <div>
+              <strong id="bestOverall">0</strong>
+              <span>最佳成績</span>
+            </div>
+          </div>
+        </aside>
+      </header>
+
+      <section class="panel library-panel" id="libraryPanel">
+        <div class="panel-head">
+          <div>
+            <p class="section-tag">選卷開始</p>
+            <h2>先選一卷書，再開始 50 題</h2>
+          </div>
+
+          <div class="library-tools">
+            <label class="search-field" for="bookFilter">
+              <span>搜尋</span>
+              <input id="bookFilter" type="search" placeholder="輸入書卷名稱，例如：羅馬書" />
+            </label>
+            <button class="ghost-button" id="clearFilterButton" type="button">
+              清除
+            </button>
+          </div>
+        </div>
+
+        <div class="book-grid" id="bookGrid" aria-label="新約書卷列表"></div>
+      </section>
+
+      <section class="panel quiz-panel" id="quizPanel" hidden aria-live="polite">
+        <div class="quiz-top">
+          <div>
+            <p class="section-tag" id="sectionTag">載入中</p>
+            <h2 class="question-title" id="questionTitle">請先選一卷書</h2>
+            <p class="question-prompt" id="questionPrompt"></p>
+          </div>
+
+          <div class="score-badge">
+            <span>目前得分</span>
+            <strong>
+              <span id="scoreCount">0</span>/<span id="questionCount">50</span>
+            </strong>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="progressText">第 1 題</span>
+            <span id="progressPercent">0%</span>
+          </div>
+        </div>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback" id="feedback" hidden>
+          <div class="feedback__head">
+            <span class="feedback__state" id="feedbackState">結果</span>
+            <span class="feedback__source" id="feedbackSource"></span>
+          </div>
+          <p class="feedback__text" id="feedbackText"></p>
+        </div>
+
+        <div class="actions">
+          <button class="ghost-button" id="backButton" type="button">
+            回到選卷
+          </button>
+          <button class="ghost-button" id="restartButton" type="button">
+            重新開始
+          </button>
+          <button class="primary-button" id="nextButton" type="button" disabled>
+            下一題
+          </button>
+        </div>
+      </section>
+
+      <section class="panel summary-panel" id="summaryPanel" hidden>
+        <div class="summary-head">
+          <div>
+            <p class="eyebrow">測驗完成</p>
+            <h2 id="summaryTitle">結果回顧</h2>
+          </div>
+          <div class="summary-score">
+            <strong id="finalScore">0/50</strong>
+            <span id="finalPercent">0%</span>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span>答對</span>
+            <strong id="finalCorrect">0</strong>
+          </div>
+          <div class="summary-card">
+            <span>答錯</span>
+            <strong id="finalWrong">0</strong>
+          </div>
+          <div class="summary-card">
+            <span>本卷最佳</span>
+            <strong id="finalBest">0</strong>
+          </div>
+        </div>
+
+        <div class="review-section">
+          <div class="review-head">
+            <h3>錯題回顧</h3>
+            <p id="reviewLead">每題都附上官方綱目依據，方便你直接返回核對。</p>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+
+        <div class="actions summary-actions">
+          <button class="ghost-button" id="chooseAnotherButton" type="button">
+            選另一卷
+          </button>
+          <button class="primary-button" id="playAgainButton" type="button">
+            再做一次
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          題目依據官方《聖經恢復本》新約綱目自動生成，適合公開分享與逐卷複習。
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
